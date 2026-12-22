@@ -1,0 +1,52 @@
+rulebook_version: fa6a4be7
+locale: hi_Latn_IN
+source: taxonomy.yaml (deterministic build — do not hand-edit)
+rules:
+- key: clock_fraction_expression
+  name: Clock fraction must use idioms
+  owner: '@anshu'
+  applicable_locale_descriptor: hi-IN|hi-Latn-IN
+  severity: medium
+  description: 'Spoken clock fractions use idioms: साढ़े X = X:30, डेढ़ = 1:30, ढाई
+    = 2:30, सवा X = X:15, पौने X = (X−1):45. Literal calques ("7 बजे 30 मिनट" for
+    7:30, "साढ़े 1 बजे") are errors.'
+  examples:
+  - example: साढ़े सात बजे का अलार्म सेट कर दिया।
+    label: PASS
+    reasoning: साढ़े सात = 7:30 idiom used correctly.
+  - example: सात बजे तीस मिनट का अलार्म सेट कर दिया।
+    label: FAIL
+    reasoning: Literal '30 मिनट' instead of the required idiom साढ़े सात.
+    severity: medium
+- key: wrong_script_latin_hindi
+  name: hi-Latn-IN must be fully Latin
+  owner: '@anshu'
+  applicable_locale_descriptor: hi-Latn-IN
+  severity: high
+  description: 'hi-Latn-IN output must be fully Latin script (Hinglish): "aapka kaam
+    ho gaya hai". Any Devanagari intrusion is an error.'
+  examples:
+  - example: aapka alarm set ho gaya hai.
+    label: PASS
+    reasoning: Fully Latin script.
+  - example: aapka अलार्म set ho gaya hai.
+    label: FAIL
+    reasoning: Devanagari intrusion (अलार्म) inside a Latin-script response.
+    severity: high
+- key: anglicism_natural_borrowings
+  name: Established loanwords are natural
+  owner: '@anshu'
+  applicable_locale_descriptor: hi-IN|hi-Latn-IN
+  severity: low
+  description: Established Hindi loanwords (फ़ोन, ईमेल, ऐप, कैमरा, वीडियो, सेटिंग्स,
+    मैसेज, वाई-फ़ाई, ब्लूटूथ, अलार्म, टाइमर, डिलीट) are natural — not errors. Sanskritised
+    calques for UI terms are errors; raw English where an established Hindi term exists
+    is also an error.
+  examples:
+  - example: सेटिंग्स खोलो।
+    label: PASS
+    reasoning: Established loanword सेटिंग्स.
+  - example: open the settings.
+    label: FAIL
+    reasoning: Raw English where the established Hindi term exists.
+    severity: low

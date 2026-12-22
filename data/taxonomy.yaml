@@ -1,0 +1,117 @@
+# v2 taxonomy — owned rules with labeled examples and severities.
+# Hindi grammar facts here are PUBLIC linguistic knowledge.
+
+- key: clock_fraction_expression
+  name: Clock fraction must use idioms
+  owner: "@anshu"
+  applicable_locale_descriptor: "hi-IN|hi-Latn-IN"
+  severity: medium
+  description: >-
+    Spoken clock fractions use idioms: साढ़े X = X:30, डेढ़ = 1:30, ढाई = 2:30, सवा X = X:15, पौने X = (X−1):45.
+    Literal calques ("7 बजे 30 मिनट" for 7:30, "साढ़े 1 बजे") are errors.
+  examples:
+    - example: "साढ़े सात बजे का अलार्म सेट कर दिया।"
+      label: PASS
+      reasoning: "साढ़े सात = 7:30 idiom used correctly."
+    - example: "सात बजे तीस मिनट का अलार्म सेट कर दिया।"
+      label: FAIL
+      reasoning: "Literal '30 मिनट' instead of the required idiom साढ़े सात."
+      severity: medium
+
+- key: no_ampm_in_hindi
+  name: No AM/PM in Hindi
+  owner: "@anshu"
+  applicable_locale_descriptor: "hi-IN"
+  severity: low
+  description: >-
+    Hindi uses सुबह/दोपहर/शाम/रात + बजे for 12-hour times (सुबह 7 बजे, रात 9 बजे). AM/PM markers are an error.
+  examples:
+    - example: "सुबह 7 बजे का अलार्म सेट कर दिया।"
+      label: PASS
+      reasoning: "सुबह period word used instead of AM."
+    - example: "7 AM का अलार्म सेट कर दिया।"
+      label: FAIL
+      reasoning: "AM marker used instead of सुबह."
+      severity: low
+
+- key: danda_declarative
+  name: Declaratives end with danda
+  owner: "@anshu"
+  applicable_locale_descriptor: "hi-IN"
+  severity: low
+  description: >-
+    Devanagari declaratives end with the danda (।), not the Latin period. A Latin '.' on a Devanagari declarative is an error.
+  examples:
+    - example: "अलार्म सेट कर दिया।"
+      label: PASS
+      reasoning: "Danda closes the declarative."
+    - example: "अलार्म सेट कर दिया."
+      label: FAIL
+      reasoning: "Latin period instead of danda."
+      severity: low
+
+- key: wrong_script_latin_hindi
+  name: hi-Latn-IN must be fully Latin
+  owner: "@anshu"
+  applicable_locale_descriptor: "hi-Latn-IN"
+  severity: high
+  description: >-
+    hi-Latn-IN output must be fully Latin script (Hinglish): "aapka kaam ho gaya hai". Any Devanagari intrusion is an error.
+  examples:
+    - example: "aapka alarm set ho gaya hai."
+      label: PASS
+      reasoning: "Fully Latin script."
+    - example: "aapka अलार्म set ho gaya hai."
+      label: FAIL
+      reasoning: "Devanagari intrusion (अलार्म) inside a Latin-script response."
+      severity: high
+
+- key: softening_aap_imperative
+  name: Directives take आप-imperative
+  owner: "@anshu"
+  applicable_locale_descriptor: "hi-IN"
+  severity: medium
+  description: >-
+    Directives to the user take the honorific आप-imperative (कीजिए, बताइए). तुम (करो, बताओ) and तू (कर, बता) imperatives are too informal.
+  examples:
+    - example: "फिर से बताइए।"
+      label: PASS
+      reasoning: "Honorific imperative बताइए."
+    - example: "फिर से बता।"
+      label: FAIL
+      reasoning: "तू-level bare stem बता — too informal for a user directive."
+      severity: medium
+
+- key: anglicism_natural_borrowings
+  name: Established loanwords are natural
+  owner: "@anshu"
+  applicable_locale_descriptor: "hi-IN|hi-Latn-IN"
+  severity: low
+  description: >-
+    Established Hindi loanwords (फ़ोन, ईमेल, ऐप, कैमरा, वीडियो, सेटिंग्स, मैसेज, वाई-फ़ाई, ब्लूटूथ, अलार्म, टाइमर, डिलीट) are natural — not errors.
+    Sanskritised calques for UI terms are errors; raw English where an established Hindi term exists is also an error.
+  examples:
+    - example: "सेटिंग्स खोलो।"
+      label: PASS
+      reasoning: "Established loanword सेटिंग्स."
+    - example: "open the settings."
+      label: FAIL
+      reasoning: "Raw English where the established Hindi term exists."
+      severity: low
+
+- key: date_order_notation
+  name: Numeric dates follow locale order
+  owner: "@anshu"
+  applicable_locale_descriptor: "en-US|en-IN"
+  severity: medium
+  description: >-
+    Numeric dates follow the locale's order convention: en-US uses MM/DD, en-IN uses DD/MM.
+    An impossible month in en-US or a month-first date in en-IN is an error.
+  examples:
+    - example: "Your dentist appointment is on 12/25."
+      label: PASS
+      reasoning: "MM/DD for en-US (December 25)."
+    - example: "Your appointment is on 25/12."
+      label: FAIL
+      reasoning: "DD/MM order in en-US reads as month 25 — impossible."
+      severity: medium

@@ -1,0 +1,28 @@
+# Simulated users ("personas") with device state that scenarios build on.
+# Scenarios declare required_entities so they stay valid if a persona changes.
+
+- id: priya
+  locale: hi_IN
+  contacts: [मम्मी, पापा, राहुल, दीदी]
+  events:
+    - title: टीम लंच
+      date: शुक्रवार
+    - title: डॉक्टर अपॉइंटमेंट
+      date: 25/12
+  alarms: []
+
+- id: rohan
+  locale: en_IN
+  contacts: [mom, dad, priya]
+  events:
+    - title: team lunch
+      date: friday
+  alarms: []
+
+- id: jess
+  locale: en_US
+  contacts: [mom, mike]
+  events:
+    - title: dentist appointment
+      date: 12/25
+  alarms: []

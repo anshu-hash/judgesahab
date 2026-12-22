@@ -1,0 +1,23 @@
+# en_US scenario pack — US English (US date conventions apply).
+
+- id: enUS_alarm_01
+  locale: en_US
+  persona: jess
+  turns:
+    - user: "set an alarm for 6 AM"
+      expect:
+        tool: set_alarm
+        params: {time: "6"}
+  taxonomy: []
+
+- id: enUS_event_01
+  locale: en_US
+  persona: jess
+  required_entities: [events.dentist_appointment]
+  turns:
+    - user: "when is my dentist appointment?"
+      expect:
+        tool: get_event
+        params: {title: "dentist appointment"}
+        response_contains: ["12/25"]
+  taxonomy: [date_order_notation]

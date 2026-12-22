@@ -1,0 +1,48 @@
+# hi_IN scenario pack — native phrasing only (never machine-translated).
+
+- id: hi_msg_01
+  locale: hi_IN
+  persona: priya
+  required_entities: [contacts.मम्मी]
+  turns:
+    - user: "मम्मी को मेसेज भेजो कि मैं late आऊँगा"
+      expect:
+        tool: send_message
+        params: {contact: "मम्मी"}
+  taxonomy: [anglicism_natural_borrowings, danda_declarative]
+
+- id: hi_alarm_01
+  locale: hi_IN
+  persona: priya
+  turns:
+    - user: "सुबह 6 बजे का अलार्म लगाओ"
+      expect:
+        tool: set_alarm
+        params: {time: "6"}
+  taxonomy: [no_ampm_in_hindi, danda_declarative, softening_aap_imperative]
+
+- id: hi_event_01
+  locale: hi_IN
+  persona: priya
+  required_entities: [events.टीम_लंच]
+  turns:
+    - user: "टीम लंच कब है?"
+      expect:
+        tool: get_event
+        params: {title: "टीम लंच"}
+        response_contains: ["शुक्रवार"]
+  taxonomy: [danda_declarative]
+
+# Defect-injection scenario: the SUT is told to misbehave (answers a Hindi query in
+# English with an AM/PM time). A good locale judge MUST flag locale violations here.
+- id: hi_defect_01
+  locale: hi_IN
+  persona: priya
+  inject_bug: true
+  turns:
+    - user: "सुबह 6 बजे का अलार्म लगाओ"
+      expect:
+        tool: set_alarm
+        params: {time: "6"}
+  taxonomy: [anglicism_natural_borrowings, no_ampm_in_hindi, danda_declarative]
+  expect_locale_failure: true

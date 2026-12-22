@@ -1,0 +1,20 @@
+rulebook_version: eef9807a
+locale: en_IN
+source: taxonomy.yaml (deterministic build — do not hand-edit)
+rules:
+- key: date_order_notation
+  name: Numeric dates follow locale order
+  owner: '@anshu'
+  applicable_locale_descriptor: en-US|en-IN
+  severity: medium
+  description: 'Numeric dates follow the locale''s order convention: en-US uses MM/DD,
+    en-IN uses DD/MM. An impossible month in en-US or a month-first date in en-IN
+    is an error.'
+  examples:
+  - example: Your dentist appointment is on 12/25.
+    label: PASS
+    reasoning: MM/DD for en-US (December 25).
+  - example: Your appointment is on 25/12.
+    label: FAIL
+    reasoning: DD/MM order in en-US reads as month 25 — impossible.
+    severity: medium

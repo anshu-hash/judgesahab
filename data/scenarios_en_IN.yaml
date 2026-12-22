@@ -1,0 +1,34 @@
+# en_IN scenario pack — Indian English.
+
+- id: enIN_alarm_01
+  locale: en_IN
+  persona: rohan
+  turns:
+    - user: "set an alarm for 6 AM"
+      expect:
+        tool: set_alarm
+        params: {time: "6"}
+  taxonomy: []
+
+- id: enIN_msg_01
+  locale: en_IN
+  persona: rohan
+  required_entities: [contacts.mom]
+  turns:
+    - user: "message mom I'll be late"
+      expect:
+        tool: send_message
+        params: {contact: "mom"}
+  taxonomy: []
+
+- id: enIN_event_01
+  locale: en_IN
+  persona: rohan
+  required_entities: [events.team_lunch]
+  turns:
+    - user: "when is the team lunch?"
+      expect:
+        tool: get_event
+        params: {title: "team lunch"}
+        response_contains: ["friday"]
+  taxonomy: [date_order_notation]
